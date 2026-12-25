@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golden Vault - Banking Demo</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #0b0d10;
+  color: white;
+  padding: 20px;
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+}
+
+.demo-banner {
+  background: #302713;
+  color: #f1d98d;
+  padding: 12px;
+  text-align: center;
+  border: 1px solid #d7b45a;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+header {
+  padding: 30px 0;
+  color: #d7b45a;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.card {
+  background: #171b21;
+  border: 1px solid #38352b;
+  padding: 25px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+}
+
+.balance {
+  background: linear-gradient(135deg, #302713, #171b21);
+}
+
+h1 {
+  margin-bottom: 20px;
+}
+
+.label {
+  color: #aaa;
+  font-size: 14px;
+}
+
+.amount {
+  color: #f1d98d;
+  font-size: 42px;
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+button {
+  padding: 13px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  margin: 8px 5px 0 0;
+}
+
+.withdraw {
+  background: #d7b45a;
+  color: #111;
+}
+
+.cancel {
+  background: #343b45;
+  color: white;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  margin: 12px 0;
+  background: #0b0d10;
+  border: 1px solid #555;
+  border-radius: 8px;
+  color: white;
+  font-size: 16px;
+}
+
+.fee {
+  background: #302713;
+  padding: 18px;
+  border: 1px solid #d7b45a;
+  border-radius: 10px;
+  margin: 18px 0;
+}
+
+.fee h2 {
+  color: #f1d98d;
+}
+
+.notice {
+  color: #e6cc83;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.hidden {
+  display: none;
+}
+
+.transaction {
+  padding: 15px 0;
+  border-bottom: 1px solid #333;
+}
+
+.green {
+  color: #7dd6a2;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="demo-banner">
+EDUCATIONAL DEMO — NOT A REAL BANK
+</div>
+
+<header>
+  🏦 GOLDEN VAULT
+</header>
+
+<h1>Welcome Back</h1>
+
+<div class="card balance">
+  <div class="label">Available Demo Balance</div>
+
+  <div class="amount">$10,000.00</div>
+
+  <div class="label">
+    Account ending in •••• 4821
+  </div>
+
+  <button class="withdraw" onclick="openWithdrawal()">
+    Withdraw Funds
+  </button>
+</div>
+
+<div class="card">
+  <h2>Account Overview</h2>
+  <br>
+
+  <p>Account Type: Demo Checking</p>
+  <br>
+
+  <p>Currency: USD ($)</p>
+  <br>
+
+  <p>Status: Active Demo</p>
+  <br>
+
+  <p>Real Funds: $0.00</p>
+</div>
+
+<div class="card hidden" id="withdrawal">
+  <h2>Withdrawal</h2>
+
+  <p class="label">
+    Enter your withdrawal amount.
+  </p>
+
+  <input
+    type="number"
+    id="amount"
+    placeholder="Enter amount in USD"
+    min="1"
+    max="10000"
+  >
+
+  <div class="fee">
+    <h2>$200.00</h2>
+    <p>Illustrative unlock-fee scenario</p>
+
+    <p class="notice">
+      This is a fictional educational example.
+      No payment is collected or required.
+      No real funds are being held.
+    </p>
+  </div>
+
+  <button class="withdraw" onclick="simulateWithdrawal()">
+    Simulate Withdrawal
+  </button>
+
+  <button class="cancel" onclick="closeWithdrawal()">
+    Cancel
+  </button>
+
+  <p id="message"></p>
+</div>
+
+<div class="card">
+  <h2>Recent Transactions</h2>
+  <br>
+
+  <div class="transaction">
+    <p>Demo Opening Balance</p>
+    <p class="green">+$10,000.00</p>
+  </div>
+
+  <div id="history"></div>
+</div>
+
+<p class="notice">
+  Golden Vault is a fictional banking interface
+  created for educational and demonstration purposes.
+</p>
+
+</div>
+
+<script>
+
+function openWithdrawal() {
+  document.getElementById("withdrawal")
+    .classList.remove("hidden");
+}
+
+function closeWithdrawal() {
+  document.getElementById("withdrawal")
+    .classList.add("hidden");
+}
+
+function simulateWithdrawal() {
+
+  let amount = Number(
+    document.getElementById("amount").value
+  );
+
+  let message = document.getElementById("message");
+
+  if (!Number.isFinite(amount) ||
+      amount <= 0 || amount > 10000) {
+
+    message.innerHTML =
+      "Please enter an amount between $1 and $10,000.";
+
+    return;
+  }
+
+  message.innerHTML =
+    "Demo complete! Withdrawal preview created. No money was transferred and no fee was charged.";
+
+  let history = document.getElementById("history");
+
+  let transaction = document.createElement("div");
+
+  transaction.className = "transaction";
+
+  transaction.textContent =
+    "Simulated withdrawal preview: -$" +
+    amount.toFixed(2);
+
+  history.prepend(transaction);
+}
+
+</script>
+
+</body>
+</html>
