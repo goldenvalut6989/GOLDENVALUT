@@ -4,456 +4,154 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Golden Vault</title>
-
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: Arial, sans-serif;
-}
-
-body {
-  background: #101010;
-  color: white;
-}
-
-:root {
-  --orange: #f28c28;
-  --panel: #1b1b1b;
-}
-
-.container {
-  width: 92%;
-  max-width: 1100px;
-  margin: 35px auto;
-}
-
-.hidden {
-  display: none !important;
-}
-
-.logo {
-  color: var(--orange);
-  font-size: 27px;
-  font-weight: bold;
-  margin-bottom: 25px;
-}
-
-.auth-box {
-  width: 100%;
-  max-width: 420px;
-  margin: 70px auto;
-  background: var(--panel);
-  padding: 30px;
-  border-radius: 14px;
-  border: 1px solid #333;
-}
-
-.auth-box h2 {
-  margin-bottom: 20px;
-}
-
-input, select {
-  width: 100%;
-  padding: 14px;
-  margin: 9px 0;
-  border: 1px solid #444;
-  border-radius: 7px;
-  background: #111;
-  color: white;
-}
-
-button {
-  cursor: pointer;
-}
-
-.primary {
-  background: var(--orange);
-  color: #111;
-  border: none;
-  padding: 14px;
-  border-radius: 7px;
-  width: 100%;
-  font-weight: bold;
-  margin-top: 12px;
-}
-
-.secondary {
-  background: #333;
-  color: white;
-  border: none;
-  padding: 12px;
-  border-radius: 7px;
-  width: 100%;
-  margin-top: 10px;
-}
-
-.switch {
-  color: var(--orange);
-  cursor: pointer;
-  margin-top: 18px;
-  display: inline-block;
-}
-
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  flex-wrap: wrap;
-  margin-bottom: 25px;
-}
-
-.logout {
-  background: #333;
-  color: white;
-  border: none;
-  padding: 10px 18px;
-  border-radius: 6px;
-}
-
-.balance-card {
-  background: linear-gradient(120deg, #f28c28, #a94e08);
-  padding: 30px;
-  border-radius: 15px;
-  color: #111;
-  margin-bottom: 22px;
-}
-
-.balance {
-  font-size: 36px;
-  font-weight: bold;
-  margin: 15px 0;
-  overflow-wrap: anywhere;
-}
-
-.account-card, .panel {
-  background: var(--panel);
-  border: 1px solid #333;
-  padding: 22px;
-  border-radius: 12px;
-  margin-bottom: 20px;
-}
-
-.account-card p {
-  margin-top: 12px;
-  color: #ccc;
-}
-
-.actions {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin: 20px 0;
-}
-
-.actions button {
-  border: none;
-  padding: 17px 8px;
-  border-radius: 8px;
-  background: var(--orange);
-  color: #111;
-  font-weight: bold;
-}
-
-.panel h3 {
-  margin-bottom: 15px;
-}
-
-.transaction {
-  border-bottom: 1px solid #333;
-  padding: 15px 0;
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 14px;
-}
-
-.status {
-  color: #54d68b;
-  font-size: 12px;
-  margin-top: 5px;
-}
-
-.form-panel {
-  max-width: 500px;
-}
-
-.back {
-  background: #333;
-  color: white;
-  border: none;
-  padding: 11px 18px;
-  border-radius: 6px;
-  margin-bottom: 20px;
-}
-
-.notice {
-  color: #aaa;
-  font-size: 12px;
-  line-height: 1.5;
-  margin-top: 15px;
-}
-
-/* PAYMENT SCREEN */
-
-.overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,.92);
-  z-index: 100;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-}
-
-.fee-box {
-  background: #1b1b1b;
-  border: 1px solid var(--orange);
-  border-radius: 15px;
-  padding: 30px 22px;
-  width: 100%;
-  max-width: 380px;
-  text-align: center;
-}
-
-.fee-box h2 {
-  color: var(--orange);
-  margin-bottom: 15px;
-}
-
-.fee-amount {
-  font-size: 42px;
-  font-weight: bold;
-  margin: 25px 0;
-}
-
-.fee-box p {
-  color: #ccc;
-  line-height: 1.6;
-  font-size: 14px;
-}
-
-@media(max-width: 550px) {
-  .actions {
-    grid-template-columns: 1fr;
-  }
-
-  .balance {
-    font-size: 29px;
-  }
-}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#101010;color:white}
+:root{--orange:#f28c28;--panel:#1b1b1b}
+.container{width:92%;max-width:1100px;margin:35px auto}
+.hidden{display:none!important}
+.logo{color:var(--orange);font-size:27px;font-weight:bold;margin-bottom:25px}
+.auth-box{width:100%;max-width:420px;margin:70px auto;background:var(--panel);padding:30px;border-radius:14px;border:1px solid #333}
+.auth-box h2{margin-bottom:20px}
+input,select{width:100%;padding:14px;margin:9px 0;border:1px solid #444;border-radius:7px;background:#111;color:white}
+button{cursor:pointer}
+.primary{background:var(--orange);color:#111;border:none;padding:14px;border-radius:7px;width:100%;font-weight:bold;margin-top:12px}
+.secondary{background:#333;color:white;border:none;padding:12px;border-radius:7px;width:100%;margin-top:10px}
+.switch{color:var(--orange);cursor:pointer;margin-top:18px;display:inline-block}
+.header{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}
+.logout{background:#333;color:white;border:none;padding:10px 18px;border-radius:6px}
+.balance-card{background:linear-gradient(120deg,#f28c28,#a94e08);padding:30px;border-radius:15px;color:#111;margin-bottom:22px}
+.balance{font-size:36px;font-weight:bold;margin:15px 0;overflow-wrap:anywhere}
+.account-card,.panel{background:var(--panel);border:1px solid #333;padding:22px;border-radius:12px;margin-bottom:20px}
+.account-card p{margin-top:12px;color:#ccc}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.actions button{border:none;padding:17px 8px;border-radius:8px;background:var(--orange);color:#111;font-weight:bold}
+.panel h3{margin-bottom:15px}
+.transaction{border-bottom:1px solid #333;padding:15px 0;display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.form-panel{max-width:500px}
+.back{background:#333;color:white;border:none;padding:11px 18px;border-radius:6px;margin-bottom:20px}
+.notice{color:#aaa;font-size:12px;line-height:1.5;margin-top:15px}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:100;justify-content:center;align-items:center;padding:20px}
+.fee-box{background:#1b1b1b;border:1px solid var(--orange);border-radius:15px;padding:30px 22px;width:100%;max-width:380px;text-align:center}
+.fee-box h2{color:var(--orange);margin-bottom:15px}
+.fee-amount{font-size:42px;font-weight:bold;margin:25px 0}
+.fee-box p{color:#ccc;line-height:1.6;font-size:14px}
+@media(max-width:550px){.actions{grid-template-columns:1fr}.balance{font-size:29px}}
 </style>
 </head>
-
 <body>
 
 <!-- LOGIN PAGE -->
-
 <div class="container" id="loginPage">
   <div class="auth-box">
     <div class="logo">GOLDEN VAULT</div>
     <h2>Welcome Back</h2>
-
-    <input id="loginEmail" type="email"
-      placeholder="Gmail address">
-
-    <input id="loginPassword" type="password"
-      placeholder="Password">
-
-    <button class="primary" onclick="login()">
-      Login
-    </button>
-
-    <span class="switch" onclick="showRegister()">
-      Create an account
-    </span>
-
-    <p class="notice">
-      Golden Vault is a website prototype, not a bank.
-    </p>
+    <input id="loginEmail" type="email" placeholder="Gmail address">
+    <input id="loginPassword" type="password" placeholder="Password">
+    <button class="primary" onclick="login()">Login</button>
+    <span class="switch" onclick="showRegister()">Create an account</span>
+    <p class="notice">Golden Vault is a website prototype, not a bank.</p>
   </div>
 </div>
 
 <!-- REGISTRATION PAGE -->
-
 <div class="container hidden" id="registerPage">
   <div class="auth-box">
     <div class="logo">GOLDEN VAULT</div>
     <h2>Create Account</h2>
-
     <input id="regName" placeholder="Full name">
-
-    <input id="regEmail" type="email"
-      placeholder="Gmail address">
-
-    <input id="regPassword" type="password"
-      placeholder="Create password">
-
-    <input id="regPin" type="password"
-      maxlength="4" inputmode="numeric"
-      placeholder="Create 4-digit transaction PIN">
-
-    <button class="primary" onclick="register()">
-      Register
-    </button>
-
-    <span class="switch" onclick="showLogin()">
-      Already have an account? Login
-    </span>
+    <input id="regEmail" type="email" placeholder="Gmail address">
+    <input id="regPassword" type="password" placeholder="Create password">
+    <input id="regPin" type="password" maxlength="4" inputmode="numeric" placeholder="Create 4-digit transaction PIN">
+    <button class="primary" onclick="register()">Register</button>
+    <span class="switch" onclick="showLogin()">Already have an account? Login</span>
   </div>
 </div>
 
 <!-- DASHBOARD -->
-
 <div class="container hidden" id="dashboard">
-
   <div class="header">
     <div class="logo">GOLDEN VAULT</div>
     <button class="logout" onclick="logout()">Logout</button>
   </div>
-
   <h2 id="welcome">Welcome</h2>
-
-  <p style="color:#aaa;margin:8px 0 20px">
-    Your account overview
-  </p>
-
+  <p style="color:#aaa;margin:8px 0 20px">Your account overview</p>
   <div class="balance-card">
     <small>ILLUSTRATIVE BALANCE</small>
-
-    <div class="balance" id="balance">
-      $10,000.00
-    </div>
-
+    <div class="balance" id="balance">$10,000.00</div>
     <small>USD ACCOUNT</small>
   </div>
-
   <div class="account-card">
     <h3>Account Information</h3>
-
     <p>Account Name: <span id="accountName"></span></p>
-
     <p>Account Number: <span id="accountNumber"></span></p>
-
     <p>Account Type: Everyday Savings Account</p>
-
     <p>Currency: USD</p>
   </div>
-
   <div class="actions">
-    <button onclick="showFee('Transfer')">
-      Transfer
-    </button>
-
-    <button onclick="showFee('Withdraw')">
-      Withdraw
-    </button>
-
-    <button onclick="contactAuthority()">
-      Deposit
-    </button>
+    <button onclick="openTransfer()">Transfer</button>
+    <button onclick="openWithdraw()">Withdraw</button>
+    <button onclick="contactAuthority()">Deposit</button>
   </div>
-
   <div class="panel">
     <h3>Transaction History</h3>
     <div id="transactions"></div>
   </div>
-
   <p class="notice">
     This prototype is not connected to a bank or financial institution.
     The displayed balance is illustrative and cannot be withdrawn.
   </p>
 </div>
 
-<!-- TRANSFER FORM (NOT ACCESSIBLE BEFORE AUTHORISED INTEGRATION) -->
-
+<!-- TRANSFER FORM (Cash App only) -->
 <div class="container hidden" id="transferPage">
   <div class="panel form-panel">
     <button class="back" onclick="backDashboard()">← Back</button>
-
     <h2>Transfer Money</h2>
-
-    <input placeholder="Recipient full name" disabled>
-
-    <select disabled>
-      <option>Select recipient bank</option>
-      <option>Cash App</option>
-      <option>U.S. Bank</option>
+    <input id="trName" placeholder="Recipient full name">
+    <select id="trBank">
+      <option value="Cash App">Cash App</option>
     </select>
-
-    <input placeholder="Recipient account number" disabled>
-
-    <input type="number" placeholder="Transfer amount" disabled>
-
-    <input placeholder="Transaction PIN" disabled>
-
-    <p class="notice">
-      Transfer functionality requires an authorised financial
-      institution integration.
-    </p>
+    <input id="trTag" placeholder="Recipient Cashtag (e.g. $john)">
+    <input id="trAmount" type="number" placeholder="Transfer amount">
+    <input id="trPin" placeholder="Transaction PIN" maxlength="4" inputmode="numeric">
+    <button class="primary" onclick="processTransfer()">Transfer</button>
+    <p class="notice">Prototype notice: transfers are simulated and no real money moves.</p>
   </div>
 </div>
 
-<!-- WITHDRAW FORM (NOT ACCESSIBLE BEFORE AUTHORISED INTEGRATION) -->
-
+<!-- WITHDRAW FORM -->
 <div class="container hidden" id="withdrawPage">
   <div class="panel form-panel">
     <button class="back" onclick="backDashboard()">← Back</button>
-
     <h2>Withdraw Funds</h2>
-
-    <input type="number" placeholder="Withdrawal amount" disabled>
-
-    <select disabled>
-      <option>Select withdrawal method</option>
+    <input id="wdAmount" type="number" placeholder="Withdrawal amount">
+    <select id="wdMethod">
+      <option value="">Select withdrawal method</option>
       <option>Cash App</option>
       <option>U.S. Bank</option>
     </select>
-
-    <input placeholder="Cash App Cashtag" disabled>
-
-    <input placeholder="Bank account details" disabled>
-
-    <input placeholder="Transaction PIN" disabled>
-
-    <p class="notice">
-      Withdrawal functionality requires an authorised financial
-      institution integration.
-    </p>
+    <input id="wdTag" placeholder="Cash App Cashtag">
+    <input id="wdDetails" placeholder="Bank account details">
+    <input id="wdPin" placeholder="Transaction PIN" maxlength="4" inputmode="numeric">
+    <button class="primary" onclick="processWithdraw()">Withdraw</button>
+    <p class="notice">Prototype notice: withdrawals are simulated and no real money moves.</p>
   </div>
 </div>
 
 <!-- $200 PAYMENT SCREEN -->
-
 <div class="overlay" id="feeScreen">
   <div class="fee-box">
-
     <h2>GOLDEN VAULT</h2>
-
     <h3 id="feeTitle">Processing Fee</h3>
-
     <div class="fee-amount">$200.00</div>
-
     <p>
       A $200 processing fee is displayed for this request.
       Please review the fee information before proceeding.
     </p>
-
-    <button class="primary" onclick="contactAuthority()">
-      Make Payment
-    </button>
-
-    <button class="secondary" onclick="closeFee()">
-      Cancel
-    </button>
-
-    <p style="font-size:12px;margin-top:15px">
-      Prototype notice: no payment is collected.
-    </p>
-
+    <button class="primary" onclick="contactAuthority()">Make Payment</button>
+    <button class="secondary" onclick="closeFee()">Cancel</button>
+    <p style="font-size:12px;margin-top:15px">Prototype notice: no payment is collected.</p>
   </div>
 </div>
 
@@ -461,217 +159,179 @@ button {
 const STORAGE_KEY = "goldenVaultAccounts";
 const SESSION_KEY = "goldenVaultSession";
 
-function getAccounts() {
-  return JSON.parse(
-    localStorage.getItem(STORAGE_KEY) || "{}"
-  );
-}
+function getAccounts(){return JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")}
+function saveAccounts(a){localStorage.setItem(STORAGE_KEY,JSON.stringify(a))}
 
-function saveAccounts(accounts) {
-  localStorage.setItem(
-    STORAGE_KEY,
-    JSON.stringify(accounts)
-  );
-}
-
-function currentUser() {
+function currentUser(){
   const email = localStorage.getItem(SESSION_KEY);
   const accounts = getAccounts();
-
   return email ? accounts[email] : null;
 }
 
-function hideAll() {
-  [
-    "loginPage",
-    "registerPage",
-    "dashboard",
-    "transferPage",
-    "withdrawPage"
-  ].forEach(id => {
-    document.getElementById(id).classList.add("hidden");
-  });
+function hideAll(){
+  ["loginPage","registerPage","dashboard","transferPage","withdrawPage"]
+    .forEach(id=>document.getElementById(id).classList.add("hidden"));
 }
 
-function showLogin() {
-  hideAll();
-  document.getElementById("loginPage").classList.remove("hidden");
-}
+function showLogin(){hideAll();document.getElementById("loginPage").classList.remove("hidden")}
+function showRegister(){hideAll();document.getElementById("registerPage").classList.remove("hidden")}
 
-function showRegister() {
-  hideAll();
-  document.getElementById("registerPage").classList.remove("hidden");
-}
+function register(){
+  const name=document.getElementById("regName").value.trim();
+  const email=document.getElementById("regEmail").value.trim().toLowerCase();
+  const password=document.getElementById("regPassword").value;
+  const pin=document.getElementById("regPin").value;
 
-function register() {
-  const name = document.getElementById("regName").value.trim();
-  const email = document.getElementById("regEmail").value.trim().toLowerCase();
-  const password = document.getElementById("regPassword").value;
-  const pin = document.getElementById("regPin").value;
+  if(!name||!email||!password||!pin){alert("Please complete all fields.");return}
+  if(!/^[^\s@]+@gmail\.com$/i.test(email)){alert("Please enter a valid Gmail address.");return}
+  if(!/^\d{4}$/.test(pin)){alert("Your transaction PIN must contain exactly 4 digits.");return}
 
-  if (!name || !email || !password || !pin) {
-    alert("Please complete all fields.");
-    return;
-  }
+  const accounts=getAccounts();
+  if(accounts[email]){alert("An account with this email already exists.");return}
 
-  if (!/^[^\s@]+@gmail\.com$/i.test(email)) {
-    alert("Please enter a valid Gmail address.");
-    return;
-  }
-
-  if (!/^\d{4}$/.test(pin)) {
-    alert("Your transaction PIN must contain exactly 4 digits.");
-    return;
-  }
-
-  const accounts = getAccounts();
-
-  if (accounts[email]) {
-    alert("An account with this email already exists.");
-    return;
-  }
-
-  accounts[email] = {
-    name: name,
-    email: email,
-    password: password,
-    pin: pin,
-    balance: 10000,
-    accountNumber: String(
-      Math.floor(1000000000 + Math.random() * 9000000000)
-    ),
-    transactions: []
+  accounts[email]={
+    name:name,email:email,password:password,pin:pin,
+    balance:10000,
+    accountNumber:String(Math.floor(1000000000+Math.random()*9000000000)),
+    transactions:[]
   };
 
   saveAccounts(accounts);
-
-  localStorage.setItem(SESSION_KEY, email);
-
+  localStorage.setItem(SESSION_KEY,email);
   loadDashboard();
 }
 
-function login() {
-  const email = document.getElementById("loginEmail")
-    .value.trim().toLowerCase();
+function login(){
+  const email=document.getElementById("loginEmail").value.trim().toLowerCase();
+  const password=document.getElementById("loginPassword").value;
+  const accounts=getAccounts();
 
-  const password = document.getElementById("loginPassword").value;
-
-  const accounts = getAccounts();
-
-  if (!accounts[email] || accounts[email].password !== password) {
+  if(!accounts[email]||accounts[email].password!==password){
     alert("Incorrect email or password.");
     return;
   }
 
-  localStorage.setItem(SESSION_KEY, email);
-
+  localStorage.setItem(SESSION_KEY,email);
   loadDashboard();
 }
 
-function logout() {
-  localStorage.removeItem(SESSION_KEY);
-  showLogin();
-}
+function logout(){localStorage.removeItem(SESSION_KEY);showLogin()}
 
-function loadDashboard() {
-  const user = currentUser();
-
-  if (!user) {
-    showLogin();
-    return;
-  }
+function loadDashboard(){
+  const user=currentUser();
+  if(!user){showLogin();return}
 
   hideAll();
-
   document.getElementById("dashboard").classList.remove("hidden");
-
-  document.getElementById("welcome").textContent =
-    "Welcome, " + user.name;
-
-  document.getElementById("accountName").textContent =
-    user.name;
-
-  document.getElementById("accountNumber").textContent =
-    user.accountNumber;
-
-  document.getElementById("balance").textContent =
-    "$" + Number(user.balance).toLocaleString("en-US", {
-      minimumFractionDigits: 2
-    });
-
+  document.getElementById("welcome").textContent="Welcome, "+user.name;
+  document.getElementById("accountName").textContent=user.name;
+  document.getElementById("accountNumber").textContent=user.accountNumber;
+  document.getElementById("balance").textContent=
+    "$"+Number(user.balance).toLocaleString("en-US",{minimumFractionDigits:2});
   renderTransactions();
 }
 
-function renderTransactions() {
-  const user = currentUser();
-  const box = document.getElementById("transactions");
+function renderTransactions(){
+  const user=currentUser();
+  const box=document.getElementById("transactions");
+  box.innerHTML="";
 
-  box.innerHTML = "";
+  if(!user.transactions.length){box.textContent="No transactions available.";return}
 
-  if (!user.transactions.length) {
-    box.textContent = "No transactions available.";
-    return;
-  }
-
-  [...user.transactions].reverse().forEach(transaction => {
-    const row = document.createElement("div");
-    row.className = "transaction";
-
-    const left = document.createElement("div");
-
-    const title = document.createElement("strong");
-    title.textContent = transaction.title;
-
-    const date = document.createElement("small");
-    date.style.display = "block";
-    date.style.color = "#999";
-    date.textContent = transaction.date;
-
-    left.append(title, date);
-
-    const amount = document.createElement("strong");
-    amount.textContent = "$" + Number(transaction.amount).toFixed(2);
-
-    row.append(left, amount);
+  [...user.transactions].reverse().forEach(t=>{
+    const row=document.createElement("div");
+    row.className="transaction";
+    const left=document.createElement("div");
+    const title=document.createElement("strong");
+    title.textContent=t.title;
+    const date=document.createElement("small");
+    date.style.display="block";date.style.color="#999";date.textContent=t.date;
+    left.append(title,date);
+    const amount=document.createElement("strong");
+    amount.textContent="$"+Number(t.amount).toFixed(2);
+    row.append(left,amount);
     box.appendChild(row);
   });
 }
 
+/* TRANSFER FLOW (Cash App only) */
+
+function openTransfer(){
+  hideAll();
+  document.getElementById("transferPage").classList.remove("hidden");
+}
+
+function processTransfer(){
+  const name=document.getElementById("trName").value.trim();
+  const bank=document.getElementById("trBank").value;
+  const tag=document.getElementById("trTag").value.trim();
+  const amount=document.getElementById("trAmount").value;
+  const pin=document.getElementById("trPin").value;
+
+  if(!name||!bank||!tag||!amount||!pin){
+    alert("Please complete all fields.");
+    return;
+  }
+
+  if(Number(amount)<=0){alert("Enter a valid transfer amount.");return}
+
+  const user=currentUser();
+  if(!user||pin!==user.pin){alert("Incorrect transaction PIN.");return}
+
+  /* All details entered — show the processing fee */
+  showFee("Transfer");
+}
+
+/* WITHDRAW FLOW */
+
+function openWithdraw(){
+  hideAll();
+  document.getElementById("withdrawPage").classList.remove("hidden");
+}
+
+function processWithdraw(){
+  const amount=document.getElementById("wdAmount").value;
+  const method=document.getElementById("wdMethod").value;
+  const tag=document.getElementById("wdTag").value.trim();
+  const details=document.getElementById("wdDetails").value.trim();
+  const pin=document.getElementById("wdPin").value;
+
+  if(!amount||!method||!tag||!details||!pin){
+    alert("Please complete all fields.");
+    return;
+  }
+
+  if(Number(amount)<=0){alert("Enter a valid withdrawal amount.");return}
+
+  const user=currentUser();
+  if(!user||pin!==user.pin){alert("Incorrect transaction PIN.");return}
+
+  /* All details entered — show the processing fee */
+  showFee("Withdraw");
+}
+
 /* PAYMENT SCREEN */
 
-function showFee(action) {
-  document.getElementById("feeTitle").textContent =
-    action + " Processing Fee";
-
-  document.getElementById("feeScreen").style.display = "flex";
+function showFee(action){
+  document.getElementById("feeTitle").textContent=action+" Processing Fee";
+  document.getElementById("feeScreen").style.display="flex";
 }
 
-function closeFee() {
-  document.getElementById("feeScreen").style.display = "none";
+function closeFee(){
+  document.getElementById("feeScreen").style.display="none";
 }
 
-/* MAKE PAYMENT BUTTON */
-
-function contactAuthority() {
+function contactAuthority(){
   closeFee();
-
   alert(
     "Please reach out to the authorised Golden Vault account administrator for assistance. No payment has been collected."
   );
 }
 
-function backDashboard() {
-  loadDashboard();
-}
+function backDashboard(){loadDashboard()}
 
 /* INITIAL PAGE */
-
-if (currentUser()) {
-  loadDashboard();
-} else {
-  showLogin();
-}
+if(currentUser()){loadDashboard()}else{showLogin()}
 </script>
-
 </body>
 </html>
